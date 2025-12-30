@@ -1,0 +1,131 @@
+<div class="enquiry-list-section">
+
+  <!-- Main Content -->
+  <div class="main-container">
+    <div class="container">
+      <!-- Page Header -->
+      <div class="page-header">
+        <h1>Enquiries Dashboard</h1>
+        <p>Manage and track all customer enquiries in one place</p>
+
+        <div class="filter-section">
+          <div class="search-box">
+            <input type="text" class="form-control" placeholder="Search by name, email, or phone...">
+          </div>
+          <select class="form-select" style="max-width: 200px;">
+            <option value="all">All Types</option>
+            <option value="walk-in">Walk-in</option>
+            <option value="online">Online</option>
+            <option value="phone">Phone</option>
+          </select>
+          <select class="form-select" style="max-width: 200px;">
+            <option value="all">All Status</option>
+            <option value="converted">Converted</option>
+            <option value="pending">Pending</option>
+          </select>
+          <button class="btn btn-primary">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16" style="margin-right: 5px;">
+              <path
+                d="M11.534 7h3.932a.25.25 0 0 1 .192.41l-1.966 2.36a.25.25 0 0 1-.384 0l-1.966-2.36a.25.25 0 0 1 .192-.41zm-11 2h3.932a.25.25 0 0 0 .192-.41L2.692 6.23a.25.25 0 0 0-.384 0L.342 8.59A.25.25 0 0 0 .534 9z" />
+              <path fill-rule="evenodd"
+                d="M8 3c-1.552 0-2.94.707-3.857 1.818a.5.5 0 1 1-.771-.636A6.002 6.002 0 0 1 13.917 7H12.9A5.002 5.002 0 0 0 8 3zM3.1 9a5.002 5.002 0 0 0 8.757 2.182.5.5 0 1 1 .771.636A6.002 6.002 0 0 1 2.083 9H3.1z" />
+            </svg>
+            Refresh
+          </button>
+        </div>
+      </div>
+
+      <!-- Stats Row -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-number">3</div>
+          <div class="stat-label">Total Enquiries</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">2</div>
+          <div class="stat-label">Converted</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">1</div>
+          <div class="stat-label">Pending</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">2</div>
+          <div class="stat-label">Today's Enquiries</div>
+        </div>
+      </div>
+
+
+
+      @for (item of enquiryList; track $index) {
+          <!-- Enquiry Card 1 -->
+      <div class="enquiry-card">
+        <div class="enquiry-header">
+          <div>
+            <!-- <div class="enquiry-id">#ENQ-154</div> -->
+            <div class="customer-name">{{item.customerName}}</div>
+          </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <span class="badge badge-converted">✓ Converted</span>
+            <span class="badge badge-walkin">walk-in</span>
+          </div>
+        </div>
+
+        <div class="contact-info">
+          <div class="contact-item">
+            <svg class="contact-icon" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+              <path
+                d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414.05 3.555ZM0 4.697v7.104l5.803-3.558L0 4.697ZM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586l-1.239-.757Zm3.436-.586L16 11.801V4.697l-5.803 3.546Z" />
+            </svg>
+            {{item.customerEmail}}
+          </div>
+          <div class="contact-item">
+            <svg class="contact-icon" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+              <path
+                d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.568 17.568 0 0 0 4.168 6.608 17.569 17.569 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.678.678 0 0 0-.58-.122l-2.19.547a1.745 1.745 0 0 1-1.657-.459L5.482 8.062a1.745 1.745 0 0 1-.46-1.657l.548-2.19a.678.678 0 0 0-.122-.58L3.654 1.328z" />
+            </svg>
+            {{item.customerPhone}}
+          </div>
+        </div>
+
+        <div class="message-box">
+          <p><strong>Message:</strong> {{item.message}}</p>
+        </div>
+
+        <div class="enquiry-details">
+          <div class="detail-item">
+            <div class="detail-label">Category ID</div>
+            <div class="detail-value">{{item.categoryId}}</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">Status ID</div>
+            <div class="detail-value">{{item.statusId}}</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">Enquiry Date</div>
+            <div class="detail-value">{{item.enquiryDate}}</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">Follow-up Date</div>
+            <div class="detail-value">{{item.followUpDate}}</div>
+          </div>
+        </div>
+
+        <div class="feedback-box">
+          <strong>Feedback:</strong>
+          <p>{{item.feedback}}</p>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary btn-action">View Details</button>
+          <button class="btn btn-success btn-action">Follow Up</button>
+          <button class="btn btn-outline-secondary btn-action">Edit</button>
+        </div>
+      </div>
+      }
+
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+</div>

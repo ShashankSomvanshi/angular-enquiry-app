@@ -1,0 +1,104 @@
+
+
+<div class="enquiry-form">
+    <!-- Enquiry Form -->
+    <div class="container">
+        <div class="form-container">
+            <div class="form-header">
+                <h2>Submit Your Enquiry</h2>
+                <p>Fill out the form below and we'll get back to you as soon as possible</p>
+            </div>
+
+            <form id="enquiryForm">
+                <!-- Customer Name -->
+                <div class="mb-3">
+                    <label for="customerName" class="form-label">Customer Name <span class="required">*</span></label>
+                    <input type="text" [(ngModel)]="newEnquiryObj.customerName" class="form-control" name="customerName" id="customerName" placeholder="Enter your full name" required>
+                </div>
+
+                <!-- Email and Phone Row -->
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="customerEmail" class="form-label">Email Address <span class="required">*</span></label>
+                        <input type="email" [(ngModel)]="newEnquiryObj.customerEmail" class="form-control" name="customerEmail" id="customerEmail" placeholder="your.email@example.com" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="customerPhone" class="form-label">Phone Number <span class="required">*</span></label>
+                        <input type="tel" [(ngModel)]="newEnquiryObj.customerPhone" class="form-control" name="customerPhone" id="customerPhone" placeholder="+1 (555) 000-0000" required>
+                    </div>
+                </div>
+
+                <!-- Category and Status Row -->
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="categoryId" class="form-label">Category <span class="required">*</span></label>
+                        <select class="form-select" [(ngModel)]="newEnquiryObj.categoryId" name="categoryId" id="categoryId" required>
+                            <option value="" selected disabled>Select a category</option>
+                          @for (item of $categoryList|async; track $index) {
+                            <option [value]="item.categoryId">{{ item.categoryName }}</option>
+                          }
+                        </select>
+                    </div>
+                    @if (newEnquiryObj.statusId !== "") {
+                      <div class="col-md-6 mb-3">
+                        <label for="statusId" class="form-label">Status <span class="info-badge">Auto-set</span></label>
+                        <select class="form-select" [(ngModel)]="newEnquiryObj.statusId" name="statusId" id="statusId">
+                            <option value="" selected disabled>Select status</option>
+                          @for (item of $statusList|async; track $index) {
+                            <option [value]="item.statusId">{{ item.statusName }}</option>
+                          }
+
+                        </select>
+                    </div>
+                    }
+
+                </div>
+
+                <!-- Enquiry Type -->
+                <div class="mb-3">
+                    <label for="enquiryType" class="form-label">Enquiry Type <span class="required">*</span></label>
+                    <input type="text" [(ngModel)]="newEnquiryObj.enquiryType" class="form-control" name="enquiryType" id="enquiryType" placeholder="e.g., Product Demo, Price Quote, etc." required>
+                </div>
+
+                <!-- Message -->
+                <div class="mb-3">
+                    <label for="message" class="form-label">Message <span class="required">*</span></label>
+                    <textarea class="form-control" [(ngModel)]="newEnquiryObj.message" id="message" name="message" rows="5" placeholder="Please describe your enquiry in detail..." required></textarea>
+                </div>
+
+                <!-- Dates Row -->
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="enquiryDate" class="form-label">Enquiry Date <span class="info-badge">Auto-filled</span></label>
+                        <input type="datetime-local" [(ngModel)]="newEnquiryObj.enquiryDate" name="enquiryDate" class="form-control" id="enquiryDate">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="followUpDate" class="form-label">Follow-up Date</label>
+                        <input type="datetime-local" [(ngModel)]="newEnquiryObj.followUpDate" name="followUpDate" class="form-control" id="followUpDate">
+                    </div>
+                </div>
+
+                <!-- Feedback -->
+                <div class="mb-3">
+                    <label for="feedback" class="form-label">Feedback</label>
+                    <textarea class="form-control" [(ngModel)]="newEnquiryObj.feedback" id="feedback" name="feedback" rows="3" placeholder="Any additional feedback or comments (optional)"></textarea>
+                </div>
+
+                <!-- Is Converted Checkbox -->
+                <div class="mb-4">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" [(ngModel)]="newEnquiryObj.isConverted" name="isConverted" id="isConverted">
+                        <label class="form-check-label" for="isConverted">
+                            Mark as converted to customer
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="text-center">
+                    <button type="submit" class="btn btn-primary btn-submit" (click)="onSaveEnquiry()">Submit Enquiry</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

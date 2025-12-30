@@ -1,0 +1,38 @@
+
+<div class="nav-bar">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container">
+            <a class="navbar-brand text-primary" href="#">EnquiryApp</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto me-3">
+                    <li class="nav-item">
+                        <a class="nav-link active" routerLink="/" routerLinkActive="active">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" routerLink="submit-enquiry" routerLinkActive="active">SubmitEnquiry</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" routerLink="enquiry-list">EnquiryList</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Contact</a>
+                    </li>
+                </ul>
+
+                <a class="btn btn-primary btn-login" type="button" routerLink="login" *ngIf="!isLoggedIn">Login</a>
+                <div *ngIf="isLoggedIn" class="d-flex align-items-center">
+                  <span class="me-2">{{ username }}</span>
+                  <button class="btn btn-outline-danger" (click)="logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+  </div>
+<router-outlet />
